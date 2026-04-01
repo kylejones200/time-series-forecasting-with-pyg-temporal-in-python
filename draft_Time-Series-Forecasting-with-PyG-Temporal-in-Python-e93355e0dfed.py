@@ -298,7 +298,7 @@ def main():
     axes[1].set_xlabel('Timestep')
     axes[1].set_ylabel('Aggregated Sensor Reading')
     axes[1].legend()
-        plt.tight_layout()
+    plt.tight_layout()
     plt.savefig('pyg_temporal_forecasting.png', dpi=300)
     plt.close()
     logger.info("   Saved visualization to 'pyg_temporal_forecasting.png'")
