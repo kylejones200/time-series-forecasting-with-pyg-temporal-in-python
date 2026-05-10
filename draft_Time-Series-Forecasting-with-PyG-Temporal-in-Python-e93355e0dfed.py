@@ -246,7 +246,7 @@ def evaluate_model(model, data):
     return np.array(predictions), np.array(targets)
 
 
-def main():
+def main(plot: bool = False):
     """Run complete example."""
     logger.info("=" * 60)
     logger.info("PyG Temporal: Time Series Forecasting Example")
@@ -281,26 +281,27 @@ def main():
     # Visualizations
     logger.info("\n5. Creating visualizations...")
     
-    fig, axes = plt.subplots(2, 1, figsize=(12, 8))
+    if plot:
+        fig, axes = plt.subplots(2, 1, figsize=(12, 8))
     
     # Plot training loss
-    axes[0].plot(losses, linewidth=2)
-    axes[0].set_title('Training Loss')
-    axes[0].set_xlabel('Epoch')
-    axes[0].set_ylabel('Loss')
+        axes[0].plot(losses, linewidth=2)
+        axes[0].set_title('Training Loss')
+        axes[0].set_xlabel('Epoch')
+        axes[0].set_ylabel('Loss')
         # Plot predictions vs targets
-    timesteps = np.arange(len(targets))
-    axes[1].plot(timesteps, targets.flatten(), 'o-', 
-                 label='Ground Truth', linewidth=2, alpha=0.7)
-    axes[1].plot(timesteps, predictions.flatten(), 's-', 
-                 label='Predictions', linewidth=2, alpha=0.7, linestyle='--')
-    axes[1].set_title('Predictions vs Ground Truth (Test Set)')
-    axes[1].set_xlabel('Timestep')
-    axes[1].set_ylabel('Aggregated Sensor Reading')
-    axes[1].legend()
-    plt.tight_layout()
-    plt.savefig('pyg_temporal_forecasting.png', dpi=300)
-    plt.close()
+        timesteps = np.arange(len(targets))
+        axes[1].plot(timesteps, targets.flatten(), 'o-', 
+                     label='Ground Truth', linewidth=2, alpha=0.7)
+        axes[1].plot(timesteps, predictions.flatten(), 's-', 
+                     label='Predictions', linewidth=2, alpha=0.7, linestyle='--')
+        axes[1].set_title('Predictions vs Ground Truth (Test Set)')
+        axes[1].set_xlabel('Timestep')
+        axes[1].set_ylabel('Aggregated Sensor Reading')
+        axes[1].legend()
+        plt.tight_layout()
+        plt.savefig('pyg_temporal_forecasting.png', dpi=300)
+        plt.close()
     logger.info("   Saved visualization to 'pyg_temporal_forecasting.png'")
     
     logger.info("\n" + "=" * 60)
