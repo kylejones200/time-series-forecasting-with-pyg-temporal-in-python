@@ -248,9 +248,7 @@ def evaluate_model(model, data):
 
 def main(plot: bool = False):
     """Run complete example."""
-    logger.info("=" * 60)
     logger.info("PyG Temporal: Time Series Forecasting Example")
-    logger.info("=" * 60)
     
     # Generate data
     logger.info("\n1. Generating temporal graph data...")
@@ -304,9 +302,7 @@ def main(plot: bool = False):
         plt.close()
     logger.info("   Saved visualization to 'pyg_temporal_forecasting.png'")
     
-    logger.info("\n" + "=" * 60)
-    logger.info("Example completed successfully!")
-    logger.info("=" * 60)
+    logger.info("=== Example completed successfully! ===")
 
 
 if __name__ == "__main__":
