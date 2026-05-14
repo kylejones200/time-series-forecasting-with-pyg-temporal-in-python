@@ -166,7 +166,7 @@ def generate_temporal_graph_data(n_nodes=5, n_timesteps=50, seed=42):
         base = np.sin(2 * np.pi * t / 10)  # Periodic pattern
         noise = np.random.normal(0, 0.1, (n_nodes, 1))
         feature = base + noise
-        features.append(feature)
+        pd.concat([features, feature])
     
     # Generate edge weights (can vary over time)
     edge_weights = [np.random.rand(edges.shape[1]) * 0.5 + 0.5 
@@ -217,7 +217,7 @@ def train_model(model, data, epochs=100, lr=0.01):
             
             total_loss += loss.item()
         
-        losses.append(total_loss)
+        pd.concat([losses, total_loss])
         
         if (epoch + 1) % 20 == 0:
             logger.info(f"Epoch {epoch + 1}/{epochs}, Loss: {total_loss:.4f}")
