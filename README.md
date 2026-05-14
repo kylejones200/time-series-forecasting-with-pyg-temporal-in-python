@@ -1,7 +1,7 @@
 # Time Series Forecasting with PyG Temporal in Python
 
-**Published:** draft
-**Medium:** [https://medium.com/@kyle-t-jones/time-series-forecasting-with-pyg-temporal-in-python-e93355e0dfed](https://medium.com/@kyle-t-jones/time-series-forecasting-with-pyg-temporal-in-python-e93355e0dfed)
+Published: draft
+Medium: [https://medium.com/@kyle-t-jones/time-series-forecasting-with-pyg-temporal-in-python-e93355e0dfed](https://medium.com/@kyle-t-jones/time-series-forecasting-with-pyg-temporal-in-python-e93355e0dfed)
 
 ## About
 

@@ -1,10 +1,10 @@
 # Time Series Forecasting with PyG Temporal in Python
 
-**⚠️ Requires**: `torch-geometric-temporal` library
+⚠️ Requires: `torch-geometric-temporal` library
 
 ## Introduction
 
-**PyG Temporal** is an extension of **PyTorch Geometric (PyG)** designed for handling temporal graphs — graphs where the structure or attributes change over time. This makes it ideal for time series data that can be represented as a graph with temporal dependencies, such as financial transactions, IoT sensor networks, and social networks.
+PyG Temporal is an extension of PyTorch Geometric (PyG) designed for handling temporal graphs — graphs where the structure or attributes change over time. This makes it ideal for time series data that can be represented as a graph with temporal dependencies, such as financial transactions, IoT sensor networks, and social networks.
 
 ## Installation
 
@@ -16,15 +16,15 @@ pip install torch-geometric-temporal
 
 PyG Temporal excels at modeling time series data when:
 
-1. **Graph Structure Exists**: Time series data involves entities and relationships (e.g., nodes and edges)
-2. **Temporal Dynamics Are Key**: The relationships or attributes change over time
-3. **Complex Dependencies Need Modeling**: PyG Temporal leverages graph neural networks (GNNs) for advanced modeling
+1. Graph Structure Exists: Time series data involves entities and relationships (e.g., nodes and edges)
+2. Temporal Dynamics Are Key: The relationships or attributes change over time
+3. Complex Dependencies Need Modeling: PyG Temporal leverages graph neural networks (GNNs) for advanced modeling
 
 ## Features of PyG Temporal
 
-1. **Dynamic Graph Neural Networks**: Models time-varying graphs using architectures like **RNN-GCN**, **Temporal Graph Networks (TGN)**, and **EvolveGCN**
-2. **Preprocessing Tools**: Converts temporal data into graph-compatible formats
-3. **Custom Architectures**: Build custom models combining GNNs and temporal layers
+1. Dynamic Graph Neural Networks: Models time-varying graphs using architectures like RNN-GCN, Temporal Graph Networks (TGN), and EvolveGCN
+2. Preprocessing Tools: Converts temporal data into graph-compatible formats
+3. Custom Architectures: Build custom models combining GNNs and temporal layers
 
 ## Example: IoT Sensor Network
 
@@ -166,7 +166,7 @@ Track interactions and detect changes in network structure over time.
 
 ## Key Takeaways
 
-1. **PyG Temporal** is powerful for handling temporal graphs with relational/dynamic data
+1. PyG Temporal is powerful for handling temporal graphs with relational/dynamic data
 2. Provides flexible architectures to model both spatial and temporal dependencies
 3. Ideal for advanced applications in IoT, finance, social networks
 
@@ -174,10 +174,10 @@ Experiment with PyG Temporal to explore the intersection of graph neural network
 
 ## Resources
 
-- **PyG Temporal Documentation**: https://pytorch-geometric-temporal.readthedocs.io/
-- **PyTorch Geometric**: https://pytorch-geometric.readthedocs.io/
-- **GNN Tutorial**: https://distill.pub/2021/gnn-intro/
+- PyG Temporal Documentation: https://pytorch-geometric-temporal.readthedocs.io/
+- PyTorch Geometric: https://pytorch-geometric.readthedocs.io/
+- GNN Tutorial: https://distill.pub/2021/gnn-intro/
 
 ---
 
-**Note**: Requires understanding of graph theory and neural networks. Start with simpler time series methods if new to GNNs.
+Note: Requires understanding of graph theory and neural networks. Start with simpler time series methods if new to GNNs.
