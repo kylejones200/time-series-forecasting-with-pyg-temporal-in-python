@@ -20,7 +20,6 @@ logging.basicConfig(
 
 
 # Simulate temporal data
-np.random.seed(42)
 
 # Define the graph structure
 n_nodes = 5
@@ -247,6 +246,7 @@ def evaluate_model(model, data):
 
 
 def main(plot: bool = False):
+    np.random.seed(42)
     """Run complete example."""
     logger.info("PyG Temporal: Time Series Forecasting Example")
     
