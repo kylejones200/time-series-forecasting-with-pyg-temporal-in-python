@@ -9,7 +9,6 @@ import logging
 import matplotlib.pyplot as plt
 import numpy as np
 import torch
-import torch.nn.functional as F
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(
@@ -49,7 +48,7 @@ class TemporalGNN(torch.nn.Module):
     """Temporal Graph Neural Network for time series forecasting."""
     
     def __init__(self, node_features, hidden_features, output_features):
-        super(TemporalGNN, self).__init__()
+        super().__init__()
         self.recurrent = GConvLSTM(node_features, hidden_features, 1)
         self.linear = Linear(hidden_features, output_features)
     
@@ -140,7 +139,7 @@ class TemporalGNN(torch.nn.Module):
     """Temporal Graph Neural Network for time series forecasting."""
     
     def __init__(self, node_features, hidden_features, output_features):
-        super(TemporalGNN, self).__init__()
+        super().__init__()
         self.recurrent = GConvLSTM(node_features, hidden_features, 1)
         self.linear = Linear(hidden_features, output_features)
     
