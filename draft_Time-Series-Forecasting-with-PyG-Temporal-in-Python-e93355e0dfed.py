@@ -1,6 +1,5 @@
 # Description: Short example for Time Series Forecasting with PyG Temporal in Python.
 
-
 import logging
 
 import matplotlib.pyplot as plt
@@ -15,7 +14,6 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
 )
-
 
 # Simulate temporal data
 
@@ -42,7 +40,6 @@ data = DynamicGraphTemporalSignal(
     ],  # Sum of sensor readings
 )
 
-
 class TemporalGNN(torch.nn.Module):
     """Temporal Graph Neural Network for time series forecasting."""
 
@@ -55,7 +52,6 @@ class TemporalGNN(torch.nn.Module):
         """Forward pass through the temporal GNN."""
         h = self.recurrent(x, edge_index, edge_weight, h)
         return self.linear(h), h
-
 
 # Initialize the model
 model = TemporalGNN(node_features=1, hidden_features=16, output_features=1)
@@ -135,21 +131,6 @@ plt.close()
 Complete PyG Temporal Example: Time Series Forecasting with Temporal Graphs
 """
 
-
-class TemporalGNN(torch.nn.Module):
-    """Temporal Graph Neural Network for time series forecasting."""
-
-    def __init__(self, node_features, hidden_features, output_features):
-        super().__init__()
-        self.recurrent = GConvLSTM(node_features, hidden_features, 1)
-        self.linear = Linear(hidden_features, output_features)
-
-    def forward(self, x, edge_index, edge_weight, h):
-        """Forward pass through the temporal GNN."""
-        h = self.recurrent(x, edge_index, edge_weight, h)
-        return self.linear(h), h
-
-
 def generate_temporal_graph_data(n_nodes=5, n_timesteps=50, seed=42):
     """Generate synthetic temporal graph data."""
     np.random.seed(seed)
@@ -188,7 +169,6 @@ def generate_temporal_graph_data(n_nodes=5, n_timesteps=50, seed=42):
 
     return data
 
-
 def train_model(model, data, epochs=100, lr=0.01):
     """Train the temporal GNN model."""
     optimizer = torch.optim.Adam(model.parameters(), lr=lr)
@@ -224,7 +204,6 @@ def train_model(model, data, epochs=100, lr=0.01):
 
     return losses
 
-
 def evaluate_model(model, data):
     """Evaluate the model on test data."""
     model.eval()
@@ -244,7 +223,6 @@ def evaluate_model(model, data):
             targets.append(target.numpy())
 
     return np.array(predictions), np.array(targets)
-
 
 def main(plot: bool = False):
     np.random.seed(42)
@@ -317,7 +295,6 @@ def main(plot: bool = False):
     logger.info("   Saved visualization to 'pyg_temporal_forecasting.png'")
 
     logger.info("=== Example completed successfully! ===")
-
 
 if __name__ == "__main__":
     main()

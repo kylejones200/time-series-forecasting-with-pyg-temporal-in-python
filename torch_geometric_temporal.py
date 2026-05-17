@@ -2,7 +2,6 @@
 
 Magics and shell lines are commented out. Run with a normal Python interpreter."""
 
-
 # --- code cell ---
 
 import numpy as np
@@ -34,7 +33,6 @@ import torch.nn.functional as F
 from torch.nn import Linear
 from torch_geometric_temporal.nn.recurrent import GConvLSTM
 
-
 # Define the model
 class TemporalGNN(torch.nn.Module):
     def __init__(self, node_features, hidden_features, output_features):
@@ -45,7 +43,6 @@ class TemporalGNN(torch.nn.Module):
     def forward(self, x, edge_index, edge_weight, h):
         h = self.recurrent(x, edge_index, edge_weight, h)
         return self.linear(h), h
-
 
 # Initialize the model
 model = TemporalGNN(node_features=1, hidden_features=16, output_features=1)
@@ -110,11 +107,9 @@ plt.grid()
 plt.savefig("temporal_gnn_predictions.png")
 plt.show()
 
-
 # --- code cell ---
 
 # ! pip install torch_geometric torch-geometric-temporal  # Jupyter-only
-
 
 # --- code cell ---
 
@@ -125,7 +120,6 @@ import torch_geometric_temporal
 print(f"PyTorch version: {torch.__version__}")
 print(f"PyG version: {torch_geometric.__version__}")
 print(f"PyG Temporal version: {torch_geometric_temporal.__version__}")
-
 
 # --- code cell ---
 
@@ -140,7 +134,6 @@ from torch_geometric_temporal.signal import temporal_signal_split
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 shuffle = True
 batch_size = 32
-
 
 from torch_geometric_temporal.dataset import METRLADatasetLoader
 
@@ -170,25 +163,6 @@ test_loader = torch.utils.data.DataLoader(
     test_dataset_new, batch_size=batch_size, shuffle=shuffle, drop_last=True
 )
 
-
-class TemporalGNN(torch.nn.Module):
-    def __init__(self, node_features, periods, batch_size):
-        super().__init__()
-        self.tgnn = A3TGCN2(
-            in_channels=node_features,
-            out_channels=32,
-            periods=periods,
-            batch_size=batch_size,
-        )
-        self.linear = torch.nn.Linear(32, periods)
-
-    def forward(self, x, edge_index):
-        h = self.tgnn(x, edge_index)
-        h = F.relu(h)
-        h = self.linear(h)
-        return h
-
-
 # Create model and optimizer
 model = TemporalGNN(node_features=2, periods=12, batch_size=batch_size).to(DEVICE)
 optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
@@ -216,7 +190,6 @@ for epoch in range(1):
             print(f"Step {step}, Loss: {sum(loss_list) / len(loss_list):.4f}")
     print(f"Epoch {epoch} train RMSE: {sum(loss_list) / len(loss_list):.4f}")
 
-
 model.eval()
 total_loss = []
 with torch.no_grad():
@@ -225,7 +198,6 @@ with torch.no_grad():
         loss = loss_fn(y_hat, labels)
         total_loss.append(loss.item())
 print(f"Test MSE: {sum(total_loss) / len(total_loss):.4f}")
-
 
 # --- code cell ---
 
