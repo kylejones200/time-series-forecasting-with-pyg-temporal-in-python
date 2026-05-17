@@ -5,11 +5,11 @@ Magics and shell lines are commented out. Run with a normal Python interpreter."
 import matplotlib.pyplot as plt
 import numpy as np
 import torch
+import torch.nn.functional as F
 import torch_geometric
 import torch_geometric_temporal
-from torch.nn import Linear
 from torch_geometric_temporal.dataset import METRLADatasetLoader
-from torch_geometric_temporal.nn.recurrent import GConvLSTM
+from torch_geometric_temporal.nn.recurrent import A3TGCN2
 from torch_geometric_temporal.signal import (
     DynamicGraphTemporalSignal,
     temporal_signal_split,
@@ -17,17 +17,24 @@ from torch_geometric_temporal.signal import (
 
 
 class TemporalGNN(torch.nn.Module):
-    def __init__(self, node_features, hidden_features, output_features):
+    def __init__(self, node_features, periods, batch_size):
         super().__init__()
-        self.recurrent = GConvLSTM(node_features, hidden_features, 1)
-        self.linear = Linear(hidden_features, output_features)
+        self.tgnn = A3TGCN2(
+            in_channels=node_features,
+            out_channels=32,
+            periods=periods,
+            batch_size=batch_size,
+        )
+        self.linear = torch.nn.Linear(32, periods)
 
-    def forward(self, x, edge_index, edge_weight, h):
-        h = self.recurrent(x, edge_index, edge_weight, h)
-        return (self.linear(h), h)
+    def forward(self, x, edge_index):
+        h = self.tgnn(x, edge_index)
+        h = F.relu(h)
+        h = self.linear(h)
+        return h
 
 
-def main() -> None:
+def simulate_temporal_data() -> None:
     np.random.seed(42)
 
     n_nodes = 5
@@ -121,12 +128,16 @@ def main() -> None:
 
     plt.show()
 
+
+def notebook_step_003() -> None:
     print(f"PyTorch version: {torch.__version__}")
 
     print(f"PyG version: {torch_geometric.__version__}")
 
     print(f"PyG Temporal version: {torch_geometric_temporal.__version__}")
 
+
+def set_device() -> None:
     DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     shuffle = True
@@ -211,6 +222,12 @@ def main() -> None:
             total_loss.append(loss.item())
 
     print(f"Test MSE: {sum(total_loss) / len(total_loss):.4f}")
+
+
+def main() -> None:
+    simulate_temporal_data()
+    notebook_step_003()
+    set_device()
 
 
 if __name__ == "__main__":
