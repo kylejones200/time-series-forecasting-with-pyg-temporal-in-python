@@ -3,8 +3,14 @@ name = "time-series-forecasting-with-pyg-temporal-in-pytho"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
+    "pydantic>=2.10.0",
+    "pytest>=8.0",
     "matplotlib>=3.10.9",
     "numpy>=2.4.4",
     "torch>=2.12.0",
     "torch-geometric>=2.7.0",
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

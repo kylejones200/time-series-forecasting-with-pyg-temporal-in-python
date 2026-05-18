@@ -36,19 +36,13 @@ class TemporalGNN(torch.nn.Module):
 
 def simulate_temporal_data() -> None:
     np.random.seed(42)
-
     n_nodes = 5
-
     n_timesteps = 20
-
     edges = np.array(
         [[i, j] for i in range(n_nodes) for j in range(n_nodes) if i != j]
     ).T
-
     features = [np.random.rand(n_nodes, 1) for _ in range(n_timesteps)]
-
     edge_weights = [np.random.rand(edges.shape[1]) for _ in range(n_timesteps)]
-
     data = DynamicGraphTemporalSignal(
         edge_indices=[
             torch.tensor(edges, dtype=torch.long) for _ in range(n_timesteps)
@@ -57,15 +51,10 @@ def simulate_temporal_data() -> None:
         features=[torch.tensor(f, dtype=torch.float) for f in features],
         targets=[torch.tensor(f.sum(axis=0), dtype=torch.float) for f in features],
     )
-
     model = TemporalGNN(node_features=1, hidden_features=16, output_features=1)
-
     optimizer = torch.optim.Adam(model.parameters(), lr=0.01)
-
     criterion = torch.nn.MSELoss()
-
     epochs = 50
-
     for epoch in range(epochs):
         h = None
         total_loss = 0
@@ -85,16 +74,13 @@ def simulate_temporal_data() -> None:
         print(f"Epoch {epoch + 1}/{epochs}, Loss: {total_loss:.4f}")
 
     test_features = [np.random.rand(n_nodes, 1) for _ in range(n_timesteps)]
-
     test_data = DynamicGraphTemporalSignal(
         edge_indices=data.edge_indices,
         edge_weights=data.edge_weights,
         features=[torch.tensor(f, dtype=torch.float) for f in test_features],
         targets=[torch.tensor(f.sum(axis=0), dtype=torch.float) for f in test_features],
     )
-
     model.eval()
-
     with torch.no_grad():
         h = None
         predictions = []
@@ -111,91 +97,59 @@ def simulate_temporal_data() -> None:
             targets.append(target.numpy())
 
     plt.plot(np.array(targets).flatten(), label="Ground Truth")
-
     plt.plot(np.array(predictions).flatten(), label="Predictions", linestyle="--")
-
     plt.title("Predictions vs Ground Truth")
-
     plt.xlabel("Timestep")
-
     plt.ylabel("Aggregated Sensor Reading")
-
     plt.legend()
-
     plt.grid()
-
     plt.savefig("temporal_gnn_predictions.png")
-
     plt.show()
 
 
 def notebook_step_003() -> None:
     print(f"PyTorch version: {torch.__version__}")
-
     print(f"PyG version: {torch_geometric.__version__}")
-
     print(f"PyG Temporal version: {torch_geometric_temporal.__version__}")
 
 
 def set_device() -> None:
     DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-
     shuffle = True
-
     batch_size = 32
-
     loader = METRLADatasetLoader()
-
     dataset = loader.get_dataset(num_timesteps_in=12, num_timesteps_out=12)
-
     train_dataset, test_dataset = temporal_signal_split(dataset, train_ratio=0.8)
-
     train_input = np.array(train_dataset.features)
-
     train_target = np.array(train_dataset.targets)
-
     train_x_tensor = torch.from_numpy(train_input).type(torch.FloatTensor).to(DEVICE)
-
     train_target_tensor = (
         torch.from_numpy(train_target).type(torch.FloatTensor).to(DEVICE)
     )
-
     train_dataset_new = torch.utils.data.TensorDataset(
         train_x_tensor, train_target_tensor
     )
-
     train_loader = torch.utils.data.DataLoader(
         train_dataset_new, batch_size=batch_size, shuffle=shuffle, drop_last=True
     )
-
     test_input = np.array(test_dataset.features)
-
     test_target = np.array(test_dataset.targets)
-
     test_x_tensor = torch.from_numpy(test_input).type(torch.FloatTensor).to(DEVICE)
-
     test_target_tensor = (
         torch.from_numpy(test_target).type(torch.FloatTensor).to(DEVICE)
     )
-
     test_dataset_new = torch.utils.data.TensorDataset(test_x_tensor, test_target_tensor)
-
     test_loader = torch.utils.data.DataLoader(
         test_dataset_new, batch_size=batch_size, shuffle=shuffle, drop_last=True
     )
-
     model = TemporalGNN(node_features=2, periods=12, batch_size=batch_size).to(DEVICE)
-
     optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
-
     loss_fn = torch.nn.MSELoss()
-
     for snapshot in train_dataset:
         static_edge_index = snapshot.edge_index.to(DEVICE)
         break
 
     model.train()
-
     for epoch in range(1):
         step = 0
         loss_list = []
@@ -212,9 +166,7 @@ def set_device() -> None:
         print(f"Epoch {epoch} train RMSE: {sum(loss_list) / len(loss_list):.4f}")
 
     model.eval()
-
     total_loss = []
-
     with torch.no_grad():
         for encoder_inputs, labels in test_loader:
             y_hat = model(encoder_inputs, static_edge_index)

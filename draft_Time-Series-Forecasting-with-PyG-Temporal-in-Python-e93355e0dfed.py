@@ -40,6 +40,7 @@ data = DynamicGraphTemporalSignal(
     ],  # Sum of sensor readings
 )
 
+
 class TemporalGNN(torch.nn.Module):
     """Temporal Graph Neural Network for time series forecasting."""
 
@@ -53,6 +54,7 @@ class TemporalGNN(torch.nn.Module):
         h = self.recurrent(x, edge_index, edge_weight, h)
         return self.linear(h), h
 
+
 # Initialize the model
 model = TemporalGNN(node_features=1, hidden_features=16, output_features=1)
 optimizer = torch.optim.Adam(model.parameters(), lr=0.01)
@@ -63,7 +65,6 @@ epochs = 50
 for epoch in range(epochs):
     h = None  # Initial hidden state
     total_loss = 0
-
     for time, snapshot in enumerate(data):
         x, edge_index, edge_weight, target = (
             snapshot.x,
@@ -71,16 +72,13 @@ for epoch in range(epochs):
             snapshot.edge_weight,
             snapshot.y,
         )
-
         # Forward pass
         output, h = model(x, edge_index, edge_weight, h)
         loss = criterion(output, target)
-
         # Backward pass
         optimizer.zero_grad()
         loss.backward()
         optimizer.step()
-
         total_loss += loss.item()
 
     if (epoch + 1) % 10 == 0:
@@ -101,7 +99,6 @@ with torch.no_grad():
     h = None
     predictions = []
     targets = []
-
     for snapshot in test_data:
         x, edge_index, edge_weight, target = (
             snapshot.x,
@@ -131,15 +128,14 @@ plt.close()
 Complete PyG Temporal Example: Time Series Forecasting with Temporal Graphs
 """
 
+
 def generate_temporal_graph_data(n_nodes=5, n_timesteps=50, seed=42):
     """Generate synthetic temporal graph data."""
     np.random.seed(seed)
-
     # Create static edge structure (fully connected graph)
     edges = np.array(
         [[i, j] for i in range(n_nodes) for j in range(n_nodes) if i != j]
     ).T
-
     # Generate time-varying node features
     features = []
     for t in range(n_timesteps):
@@ -153,10 +149,8 @@ def generate_temporal_graph_data(n_nodes=5, n_timesteps=50, seed=42):
     edge_weights = [
         np.random.rand(edges.shape[1]) * 0.5 + 0.5 for _ in range(n_timesteps)
     ]
-
     # Targets: sum of node features (aggregated sensor reading)
     targets = [torch.tensor(f.sum(axis=0), dtype=torch.float) for f in features]
-
     # Create dynamic graph signal
     data = DynamicGraphTemporalSignal(
         edge_indices=[
@@ -166,50 +160,43 @@ def generate_temporal_graph_data(n_nodes=5, n_timesteps=50, seed=42):
         features=[torch.tensor(f, dtype=torch.float) for f in features],
         targets=targets,
     )
-
     return data
+
 
 def train_model(model, data, epochs=100, lr=0.01):
     """Train the temporal GNN model."""
     optimizer = torch.optim.Adam(model.parameters(), lr=lr)
     criterion = torch.nn.MSELoss()
-
     losses = []
-
     for epoch in range(epochs):
         h = None  # Initial hidden state
         total_loss = 0
-
         for time, snapshot in enumerate(data):
             x = snapshot.x
             edge_index = snapshot.edge_index
             edge_weight = snapshot.edge_weight
             target = snapshot.y
-
             # Forward pass
             output, h = model(x, edge_index, edge_weight, h)
             loss = criterion(output, target)
-
             # Backward pass
             optimizer.zero_grad()
             loss.backward()
             optimizer.step()
-
             total_loss += loss.item()
 
         losses.append(total_loss)
-
         if (epoch + 1) % 20 == 0:
             logger.info(f"Epoch {epoch + 1}/{epochs}, Loss: {total_loss:.4f}")
 
     return losses
+
 
 def evaluate_model(model, data):
     """Evaluate the model on test data."""
     model.eval()
     predictions = []
     targets = []
-
     with torch.no_grad():
         h = None
         for snapshot in data:
@@ -217,50 +204,42 @@ def evaluate_model(model, data):
             edge_index = snapshot.edge_index
             edge_weight = snapshot.edge_weight
             target = snapshot.y
-
             output, h = model(x, edge_index, edge_weight, h)
             predictions.append(output.numpy())
             targets.append(target.numpy())
 
     return np.array(predictions), np.array(targets)
 
+
 def main(plot: bool = False):
     np.random.seed(42)
     """Run complete example."""
     logger.info("PyG Temporal: Time Series Forecasting Example")
-
     # Generate data
     logger.info("\n1. Generating temporal graph data...")
     train_data = generate_temporal_graph_data(n_nodes=5, n_timesteps=50)
     test_data = generate_temporal_graph_data(n_nodes=5, n_timesteps=30, seed=42)
     logger.info(f"   Training timesteps: {len(train_data)}")
     logger.info(f"   Test timesteps: {len(test_data)}")
-
     # Initialize model
     logger.info("\n2. Initializing model...")
     model = TemporalGNN(node_features=1, hidden_features=16, output_features=1)
     logger.info(f"   Model parameters: {sum(p.numel() for p in model.parameters())}")
-
     # Train model
     logger.info("\n3. Training model...")
     losses = train_model(model, train_data, epochs=100, lr=0.01)
-
     # Evaluate model
     logger.info("\n4. Evaluating model...")
     predictions, targets = evaluate_model(model, test_data)
-
     # Calculate metrics
     mse = np.mean((predictions.flatten() - targets.flatten()) ** 2)
     mae = np.mean(np.abs(predictions.flatten() - targets.flatten()))
     logger.info(f"   Test MSE: {mse:.4f}")
     logger.info(f"   Test MAE: {mae:.4f}")
-
     # Visualizations
     logger.info("\n5. Creating visualizations...")
-
     if plot:
         fig, axes = plt.subplots(2, 1, figsize=(12, 8))
-
         # Plot training loss
         axes[0].plot(losses, linewidth=2)
         axes[0].set_title("Training Loss")
@@ -293,8 +272,8 @@ def main(plot: bool = False):
         plt.savefig("pyg_temporal_forecasting.png", dpi=300)
         plt.close()
     logger.info("   Saved visualization to 'pyg_temporal_forecasting.png'")
-
     logger.info("=== Example completed successfully! ===")
+
 
 if __name__ == "__main__":
     main()
