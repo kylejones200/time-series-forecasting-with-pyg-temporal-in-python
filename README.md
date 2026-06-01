@@ -9,14 +9,7 @@ PyG Temporal is an extension of PyTorch Geometric (PyG) designed for handling te
 
 This chapter introduces PyG Temporal, its capabilities, and provides an example of applying it to a temporal time series dataset.
 
-## About
 
-Place the code for this article in this repository.
-The original article export is saved as `article.md`.
-
-## Files
-
-Add your `.ipynb`, `.py`, `.yaml`, `.js`, `.ts`, or other project files here.
 
 ## Disclaimer
 
